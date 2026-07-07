@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gangavaram Ganesh Reddy — Electronics & Embedded Systems Engineer</title>
+<meta name="description" content="Portfolio of Gangavaram Ganesh Reddy — Electronics & Communication Engineering student specializing in embedded systems and industrial automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --ink: #1c2530;
+    --ink-soft: #4b5563;
+    --line: #e4e7eb;
+    --navy: #12324f;
+    --teal: #147d77;
+    --teal-soft: #e6f2f1;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --maxw: 880px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.65;
+    font-size:16px;
+  }
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{ text-decoration:underline; }
+  ::selection{ background:var(--teal-soft); color:var(--navy); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+
+  /* ===== Nav ===== */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,251,250,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+  }
+  .brand{
+    font-family:var(--display); font-weight:700; font-size:1.02rem; color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  .navlinks{ display:flex; gap:22px; flex-wrap:wrap; }
+  .navlinks a{
+    color:var(--ink-soft); font-size:0.9rem; font-weight:500; text-decoration:none;
+    padding-bottom:2px; border-bottom:2px solid transparent;
+  }
+  .navlinks a.active, .navlinks a:hover{ color:var(--navy); border-bottom-color:var(--teal); }
+  @media (max-width:640px){ .navlinks{ display:none; } }
+
+  /* ===== Hero ===== */
+  .hero{ padding:72px 0 56px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.08em; color:var(--teal);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--display); font-weight:700; letter-spacing:-0.02em;
+    font-size:clamp(2rem, 5vw, 2.9rem); color:var(--navy); line-height:1.1;
+  }
+  .role{ font-size:1.12rem; color:var(--ink-soft); margin-top:16px; max-width:56ch; }
+
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--mono); font-size:0.82rem; color:var(--ink);
+    border:1px solid var(--line); background:var(--surface);
+    padding:8px 14px; border-radius:999px;
+  }
+  .pill:hover{ border-color:var(--teal); text-decoration:none; }
+  .pill svg{ width:14px; height:14px; stroke:var(--teal); flex-shrink:0; }
+
+  /* ===== Section shell ===== */
+  section{ padding:52px 0; border-top:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:28px; }
+  .section-num{ font-family:var(--mono); font-size:0.78rem; color:var(--teal); }
+  h2{
+    font-family:var(--display); font-weight:600; font-size:1.5rem; color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+
+  /* ===== Skills ===== */
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:22px; }
+  .skill-card{
+    border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:20px 20px;
+  }
+  .skill-card h3{
+    font-family:var(--mono); font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:500; margin-bottom:12px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:0.85rem; background:var(--teal-soft); color:var(--navy);
+    padding:5px 11px; border-radius:6px; font-weight:500;
+  }
+
+  /* ===== Cards: experience / projects ===== */
+  .card{
+    border:1px solid var(--line); background:var(--surface); border-radius:10px;
+    padding:26px 26px; margin-bottom:20px;
+  }
+  .card:last-child{ margin-bottom:0; }
+  .card-top{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .card-title{ font-family:var(--display); font-weight:600; font-size:1.08rem; color:var(--navy); }
+  .card-sub{ font-size:0.88rem; color:var(--ink-soft); margin-top:2px; }
+  .card-date{
+    font-family:var(--mono); font-size:0.78rem; color:var(--teal); white-space:nowrap;
+    background:var(--teal-soft); padding:3px 10px; border-radius:20px;
+  }
+  .card ul{ padding-left:20px; margin:14px 0 0; color:var(--ink); }
+  .card li{ margin-bottom:7px; font-size:0.96rem; }
+  .card li::marker{ color:var(--teal); }
+  .stack{
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:0.82rem; color:var(--ink-soft);
+  }
+  .stack b{ color:var(--navy); font-weight:600; }
+
+  /* ===== Lists: certificates / achievements ===== */
+  .list{ display:flex; flex-direction:column; }
+  .list .row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:16px 0; border-bottom:1px solid var(--line); flex-wrap:wrap;
+  }
+  .list .row:last-child{ border-bottom:none; }
+  .row .title{ font-size:0.98rem; color:var(--ink); }
+  .row .title a{ color:var(--navy); font-weight:600; }
+  .row .org{ color:var(--ink-soft); font-size:0.9rem; }
+  .row .date{ font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft); white-space:nowrap; }
+
+  /* ===== Education ===== */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .tl-item{ position:relative; padding-bottom:28px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%;
+    background:var(--teal); border:2px solid var(--teal-soft);
+  }
+  .tl-school{ font-family:var(--mono); font-size:0.76rem; letter-spacing:0.04em; color:var(--teal); text-transform:uppercase; }
+  .tl-degree{ font-family:var(--display); font-weight:600; font-size:1rem; color:var(--navy); margin-top:5px; }
+  .tl-detail{ font-size:0.88rem; color:var(--ink-soft); margin-top:4px; }
+
+  /* ===== Footer ===== */
+  footer{
+    border-top:1px solid var(--line); padding:44px 0 60px; text-align:center;
+  }
+  footer p{ font-size:0.88rem; color:var(--ink-soft); }
+  footer .foot-links{ margin-top:14px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+  footer .foot-links a{ font-size:0.88rem; }
+
+  .reveal{ opacity:0; transform:translateY(12px); transition:opacity .55s ease, transform .55s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">G. Ganesh Reddy</div>
+    <nav class="navlinks">
+      <a href="#skills" data-nav>Skills</a>
+      <a href="#experience" data-nav>Experience</a>
+      <a href="#projects" data-nav>Projects</a>
+      <a href="#certifications" data-nav>Certifications</a>
+      <a href="#education" data-nav>Education</a>
+      <a href="#contact" data-nav>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero reveal" id="top">
+    <div class="eyebrow">Portfolio</div>
+    <h1>Gangavaram Ganesh Reddy</h1>
+    <p class="role">Electronics &amp; Communication Engineering student specializing in embedded systems and industrial automation — from PLC-driven production lines to microcontroller-based access control.</p>
+    <div class="contact-row">
+      <a class="pill" href="https://github.com/ganeshreddy12512-lab" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91.65S18.73.35 16 2.48a13.38 13.38 0 0 0-7 0C6.27.35 5.09.65 5.09.65A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a class="pill" href="http://www.linkedin.com/in/gangavaram-ganesh-reddy" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="pill" href="mailto:ganeshreddy12512@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 4 8 9 8-9"/></svg>
+        ganeshreddy12512@gmail.com
+      </a>
+      <a class="pill" href="tel:+918790012512">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91-8790012512
+      </a>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head"><span class="section-num">01</span><h2>Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="chip-row">
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Verilog HDL</span><span class="chip">MicroPython</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Frameworks</h3>
+        <div class="chip-row">
+          <span class="chip">Arduino IDE</span><span class="chip">Embedded C</span><span class="chip">Serial Communication</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="chip-row">
+          <span class="chip">Proteus</span><span class="chip">Keil</span><span class="chip">MATLAB</span><span class="chip">AutoCAD</span><span class="chip">Thonny</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Soft Skills</h3>
+        <div class="chip-row">
+          <span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head"><span class="section-num">02</span><h2>Internship</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">AutomateX — Mastering PLCs for Industrial Automation</div>
+        </div>
+        <span class="card-date">Jun 2025</span>
+      </div>
+      <ul>
+        <li>Worked on industrial automation systems involving sensors, actuators, motors, and control signals.</li>
+        <li>Designed and simulated PLC programs using ladder logic, FBD, and structured text; implemented timers, counters, shift registers, data handling instructions, and industrial communication protocols.</li>
+        <li>Automated conveyor and motor control systems, reducing manual intervention by 30% and improving operational consistency.</li>
+      </ul>
+      <div class="stack"><b>Tools:</b> PLC · Ladder Logic · Function Block Diagram (FBD) · Structured Text (ST) · MODBUS · RS232/RS485 · Ethernet/IP</div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-head"><span class="section-num">03</span><h2>Projects</h2></div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Automated Packaging System</div>
+        <span class="card-date">Mar 2025</span>
+      </div>
+      <ul>
+        <li>Collected product detection signals from sensors and processed them using a PLC controller.</li>
+        <li>The PLC controller analyzed incoming data and coordinated packaging activities through programmed automation logic.</li>
+        <li>Increased packaging consistency by 20% and reduced manual supervision through automated control logic.</li>
+      </ul>
+      <div class="stack"><b>Tools:</b> PLC · Logix Pro Simulator · Sensors · Timers · Counters · Ladder Logic</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">RFID-Based Solenoid Lock System (Arduino Uno)</div>
+      </div>
+      <ul>
+        <li>Data identified from contactless access cards was received by the security unit.</li>
+        <li>The microcontroller validated credentials and triggered the locking mechanism based on authorization status.</li>
+        <li>Restricted unauthorized access by validating RFID credentials, providing secure and reliable access control.</li>
+      </ul>
+      <div class="stack"><b>Tools:</b> Arduino Uno · MFRC522 RFID Module · Relay Module · Solenoid Lock · Arduino IDE · Embedded C · LEDs · Buzzer</div>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="section-head"><span class="section-num">04</span><h2>Certifications</h2></div>
+    <div class="list">
+      <div class="row">
+        <span class="title"><a href="https://drive.google.com/file/d/1YNX1ybIO4RIeYb46cGvdSOYRN9hmZMwH/view?usp=sharing" target="_blank" rel="noopener">Wireless Evolution and 4G LTE Overview</a> <span class="org">— Infosys</span></span>
+        <span class="date">Mar 2024</span>
+      </div>
+      <div class="row">
+        <span class="title"><a href="https://drive.google.com/file/d/1MOzc_TRwC0fKgljNsmaQFvuxHBqTUSWP/view?usp=sharing" target="_blank" rel="noopener">AutomateX — Mastering PLCs for Industrial Automation</a> <span class="org">— LPU</span></span>
+        <span class="date">Jun 2025</span>
+      </div>
+      <div class="row">
+        <span class="title"><a href="https://drive.google.com/file/d/1sR5uoNXJHJVMr2NjqecON8oQaX2cPIOF/view?usp=sharing" target="_blank" rel="noopener">Scaler Certified Python Course for Beginners</a> <span class="org">— Scaler</span></span>
+        <span class="date">Nov 2023</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:44px;"><span class="section-num">05</span><h2>Achievements</h2></div>
+    <div class="list">
+      <div class="row">
+        <span class="title">Participated in a university-level hackathon, developing an automation-based solution in a team of 4 members.</span>
+        <span class="date">Apr 2025</span>
+      </div>
+      <div class="row">
+        <span class="title">Secured 1st place in International Mathematics Olympiad.</span>
+        <span class="date">Dec 2017</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="section-head"><span class="section-num">06</span><h2>Education</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-school">Lovely Professional University · Punjab, India</div>
+        <div class="tl-degree">B.Tech, Electronics &amp; Communication Engineering</div>
+        <div class="tl-detail">CGPA: 6.5 · Aug 2023 – Present</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-school">Sri Chaitanya Junior College · Vijayawada, Andhra Pradesh</div>
+        <div class="tl-degree">Intermediate (Class XII)</div>
+        <div class="tl-detail">91% · Apr 2021 – Mar 2023</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-school">Santiniketan High School · Mydukur, Andhra Pradesh</div>
+        <div class="tl-degree">Matriculation (Class X)</div>
+        <div class="tl-detail">100% · Apr 2020 – Mar 2021</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <p>Open to internships and entry-level roles in embedded systems &amp; industrial automation.</p>
+  <div class="foot-links">
+    <a href="mailto:ganeshreddy12512@gmail.com">ganeshreddy12512@gmail.com</a>
+    <a href="http://www.linkedin.com/in/gangavaram-ganesh-reddy" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/ganeshreddy12512-lab" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.1 });
+  els.forEach(el=>io.observe(el));
+
+  // active nav highlight
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const sections = ['skills','experience','projects','certifications','education','contact'].map(id=>document.getElementById(id));
+  const navObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      const link = document.querySelector('[data-nav][href="#'+entry.target.id+'"]');
+      if(!link) return;
+      if(entry.isIntersecting){ navLinks.forEach(l=>l.classList.remove('active')); link.classList.add('active'); }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s=> s && navObserver.observe(s));
+</script>
+</body>
+</html>
